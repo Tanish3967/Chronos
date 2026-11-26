@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Chronos project planning workspace" />
+    <title>Chronos — Project Planner</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand"><span class="mark">C</span><strong>Chronos</strong><span class="subtle">Project planner</span></div>
+      <div class="window-actions"><button class="window-button" aria-label="Minimise">—</button><button class="window-button" aria-label="Maximise">□</button></div>
+    </header>
+    <nav class="menu-bar" aria-label="Application menu">
+      <button class="menu-active">File</button><button>Task</button><button>Resource</button><button>View</button><button>Project</button>
+      <span class="project-name">New project plan</span>
+    </nav>
+    <section class="ribbon" aria-label="Planner actions">
+      <div class="ribbon-group"><button id="add-task" class="ribbon-action"><b>＋</b><span>Insert task</span></button><button data-action="delete" class="ribbon-action"><b>×</b><span>Delete</span></button><button data-action="indent" class="ribbon-action"><b>↗</b><span>Indent</span></button><button data-action="outdent" class="ribbon-action"><b>↙</b><span>Outdent</span></button></div>
+      <div class="ribbon-group"><button class="ribbon-action"><b>↔</b><span>Link</span></button><button class="ribbon-action"><b>⊘</b><span>Unlink</span></button><button data-action="milestone" class="ribbon-action"><b>◈</b><span>Milestone</span></button></div>
+      <div class="ribbon-group"><button class="ribbon-action"><b>♙</b><span>Assign</span></button><button class="ribbon-action"><b>▣</b><span>Calendar</span></button><button data-action="baseline" class="ribbon-action"><b>◷</b><span>Baseline</span></button></div>
+      <div class="ribbon-group"><button id="recalculate" class="ribbon-action primary-action"><b>↻</b><span>Schedule</span></button><button class="ribbon-action"><b>−</b><span>Zoom out</span></button><button class="ribbon-action"><b>＋</b><span>Zoom in</span></button></div>
+    </section>
+    <main>
+      <section class="overview" aria-label="Project summary">
+        <div><span>Project finish</span><strong id="finish-day">—</strong></div>
+        <div><span>Tasks</span><strong id="task-count">—</strong></div>
+        <div><span>Critical tasks</span><strong id="critical-count">—</strong></div>
+        <p id="message" role="status">Ready to calculate.</p>
+      </section>
+      <section class="planner" aria-label="Project schedule">
+        <aside class="view-rail" aria-label="Views"><button class="view-active" title="Gantt chart">▤<span>Gantt</span></button><button title="Network diagram">⌘<span>Network</span></button><button title="Work breakdown structure">▥<span>WBS</span></button><button title="Task usage">▦<span>Usage</span></button><button title="Resources">♙<span>Resources</span></button></aside>
+        <div class="task-panel">
+          <div class="panel-heading"><h1>Gantt Chart</h1><span>Task sheet</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Task</th><th>Days</th><th>Progress</th><th>Predecessors</th><th></th></tr></thead><tbody id="task-rows"></tbody></table></div>
+        </div>
+        <div class="gantt-panel">
+          <div class="panel-heading"><h2>Gantt Chart</h2><span id="timeline-scale">Working-day offsets</span></div>
+          <div class="gantt-scroll"><div id="timeline" class="timeline"></div></div>
+          <p class="legend"><i class="bar"></i> Scheduled task <i class="bar critical"></i> Critical path</p>
+        </div>
+      </section>
+    </main>
+    <template id="task-row"><tr><td><input data-field="name" aria-label="Task name" /></td><td><input data-field="durationDays" type="number" min="0" aria-label="Duration days" /></td><td><input data-field="progress" type="number" min="0" max="100" aria-label="Progress percent" /></td><td><input data-field="predecessors" placeholder="task-id:FS+0" aria-label="Predecessors" /></td><td><button class="icon remove" title="Remove task" aria-label="Remove task">×</button></td></tr></template>
+    <footer class="status-bar"><span>Ready</span><span id="status-project">New project plan</span><span>Auto scheduling</span></footer>
+    <script src="/app.js"></script>
+  </body>
+</html>
